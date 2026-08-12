@@ -1,6 +1,7 @@
 import matplotlib.animation as animation
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.animation import PillowWriter
 
 # Physical constants
 
@@ -387,5 +388,12 @@ ani = animation.FuncAnimation(
 )
 
 plt.tight_layout()
+
+writer = PillowWriter(fps=30)
+
+ani.save(
+    "sun_earth_moon_simulation.gif",
+    writer=writer
+)
 
 plt.show()
